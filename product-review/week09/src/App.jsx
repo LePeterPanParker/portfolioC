@@ -10,7 +10,7 @@ export default function App() {
 
   const [activeQuestion, setActiveQuestion] = useState(1)
 
-  const buttonstyle = (number) => ({
+  const buttonStyle = (number) => ({
     padding: '8px 16px',
     marginRight: '8px',
     border: '1px solid #a31e34',
@@ -39,3 +39,5 @@ export default function App() {
     </div>
   )
 }
+  
+
