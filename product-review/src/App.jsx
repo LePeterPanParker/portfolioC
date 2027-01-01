@@ -15,7 +15,11 @@ function App() {
   if (user === null) {
     return (
       <div className="app">
-        <LoginForm onLogin={handleLogin} />
+        {authView === 'login' ? (
+          <LoginForm onLogin={handleLogin} onSwitch={() => setAuthView('register')} />
+        ) : (
+          <RegisterForm onRegister={handleLogin} onSwitch={() => setAuthView('login')} />
+        )}
       </div>
     )
   }
