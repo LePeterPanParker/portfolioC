@@ -29,34 +29,35 @@ function LoginForm({ onLogin, onSwitch }) {
       setError('Could not reach the server')
     }
   }
-
-  return (
-    <div className="login-container">
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        {error && <p className="error">{error}</p>}
-        <button type="submit">Login</button>
-      </form>
-      <p>
-        Haven't registered yet? <button type="button" onClick={onSwitch}>
-          Register
+  function RegisterForm({ onRegister, onSwitch }) {
+    return (
+      <div className="login-container">
+        <h2>Login</h2>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          {error && <p className="error">{error}</p>}
+          <button type="submit">Login</button>
+        </form>
+        <p>
+          Haven't registered yet? <button type="button" onClick={onSwitch}>
+            Register
           </button>
-      </p>
-    </div>
-  )
+        </p>
+      </div>
+    )
+  }
 }
 export default LoginForm
