@@ -20,7 +20,8 @@ export default function Q1() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p >I would use View instead of form textInput will replcae input and for button i would just use onPress to submit the login details.
+        </p>
       </div>
     </div>
   )

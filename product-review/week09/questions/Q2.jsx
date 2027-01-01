@@ -21,7 +21,7 @@ export default function Q2() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p>The React native don't use browser storage but it uses Asyncstorage or a securestore.Asyncstorage does encrypt data by deafualt and SecureStore protect it. I will use securestore for JWT tokens as it is safer.  </p>
       </div>
     </div>
   )
