@@ -28,7 +28,8 @@ function authenticate(req, res, next) {
 
 // ── Auth routes ───────────────────────────────────────────────────────────────
 
-
+// Stub: checks against seeded credentials so the error path works
+// TODO Task 1: replace this with real bcrypt + JWT logic
 function signToken(user) {
   return jwt.sign({ id: user.id }, JWT_SECRET, { expiresIn: '1h' })
 }
@@ -104,7 +105,7 @@ app.post('/api/reviews', async (req, res) => {
     res.status(500).json({ error: 'Server error' })
   }
 })
-
+   
 
 // GET /api/reviews/:id — returns a single review by ID
 app.get('/api/reviews/:id', authenticate, async (req, res) => {
