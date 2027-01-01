@@ -18,7 +18,7 @@ function LoginForm({ onLogin }) {
       body: JSON.stringify({ email, password }),
     })
     const data = await response.json()
-    if (response.ok) {
+    if (!response.ok) {
       setError(data.error || 'Login failed')
       return
     }
