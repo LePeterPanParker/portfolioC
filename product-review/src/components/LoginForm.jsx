@@ -22,7 +22,7 @@ function LoginForm({ onLogin }) {
       setError(data.error || 'Login failed')
       return
     }
-    console.log('Token', data.token)
+    sessionStorage.setItem('authtoken', data.token)
     onLogin(data.user)
   }
   catch {
