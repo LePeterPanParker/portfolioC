@@ -7,6 +7,7 @@ function RegisterForm({ onRegister, onSwitch }) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
+    const [agreed, setAgreed] = useState(false)
 
     const handleSubmit = async (e) => {
         e.preventDefault()

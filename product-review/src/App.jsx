@@ -22,9 +22,16 @@ function App() {
     return (
       <div className="app">
         {authView === 'login' ? (
-          <LoginForm onLogin={handleLogin} onSwitch={() => setAuthView('register')} />
+          <LoginForm 
+          onLogin={handleLogin} 
+          onSwitch={() => {
+            console.log('Switching to Registers')
+            setAuthView('register')
+          }} />
         ) : (
-          <RegisterForm onRegister={handleLogin} onSwitch={() => setAuthView('login')} />
+          <RegisterForm 
+          onRegister={handleLogin} 
+          onSwitch={() => setAuthView('login')} />
         )}
       </div>
     )
