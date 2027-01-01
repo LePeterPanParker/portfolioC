@@ -29,7 +29,7 @@ function LoginForm({ onLogin, onSwitch }) {
       setError('Could not reach the server')
     }
   }
-  function RegisterForm({ onRegister, onSwitch }) {
+  
     return (
       <div className="login-container">
         <h2>Login</h2>
