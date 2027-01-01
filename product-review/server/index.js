@@ -73,7 +73,7 @@ app.get('/api/reviews', async (req, res) => {
 
 app.post('/api/reviews', async (req, res) => {
 
-  const { productTitle, reviewText, } = req.body
+  const { productTitle, reviewText, rating} = req.body
   const review = await prisma.review.create({
     data: { productTitle, reviewText, rating: parseInt(rating), userId: req.user.id },
   })
