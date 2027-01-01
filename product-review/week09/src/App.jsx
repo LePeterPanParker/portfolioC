@@ -31,6 +31,11 @@ export default function App() {
         <button style={buttonStyle(4)} onClick={() => setActiveQuestion(4)}>Q4</button>
         <button style={buttonStyle(5)} onClick={() => setActiveQuestion(5)}>Q5</button>
       </nav>
+      {activeQuestion === 1 && <Q1 />}
+      {activeQuestion === 2 && <Q2 />}
+      {activeQuestion === 3 && <Q3 />}
+      {activeQuestion === 4 && <Q4 />}
+      {activeQuestion === 5 && <Q5 />}
     </div>
   )
 }
