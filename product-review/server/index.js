@@ -86,6 +86,9 @@ app.get('/api/reviews/:id', authenticate, async (req, res) => {
     where: { id: parseInt(req.params.id) },
   })
   if (!review) return res.status(404).json({ error: 'Not found' })
+    if(review.userId !== req.user.id) {
+      return res.status(403).json({ error: 'Forbidden' })
+    }
   res.json(review)
 })
 
