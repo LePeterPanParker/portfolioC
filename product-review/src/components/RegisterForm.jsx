@@ -2,7 +2,7 @@ import { useState } from 'react'
 
 const API_URL = 'http://localhost:3001'
 
-function RegisterForm({ onRegister }) {
+function RegisterForm({ onRegister, onSwitch }) {
     const [name, setName] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -43,7 +43,9 @@ function RegisterForm({ onRegister }) {
                 <button type="submit">Register</button>
             </form>
             <p className="switch-link">
-                Already have an account? <button type="button" onClick={onSwitch}>Login</button>
+                Already have an account? <button type="button" onClick={onSwitch}>
+                    Back to Login
+                </button>
             </p>
         </div>
     )
