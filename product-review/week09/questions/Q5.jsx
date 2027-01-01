@@ -28,9 +28,9 @@ export default function Q5() {
 
       <div className="answer">
         <h3>Your Answer</h3>
-        <p className="todo">TODO: Replace this text with your answer.</p>
+        <p>I would replace div with View and "<p></p>" with text instead. plus I also replace className with stylesheet.create() and use the style group.
+        </p>
       </div>
     </div>
   )
 }
-// I would replace div with View and <p> with text instead. plus I also replace className with stylesheet.create() and use the style group. 
