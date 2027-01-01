@@ -29,7 +29,7 @@ function LoginForm({ onLogin, onSwitch }) {
       setError('Could not reach the server')
     }
   }
-  
+
     return (
       <div className="login-container">
         <h2>Login</h2>
@@ -59,5 +59,4 @@ function LoginForm({ onLogin, onSwitch }) {
       </div>
     )
   }
-}
 export default LoginForm
