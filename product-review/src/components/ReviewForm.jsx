@@ -20,37 +20,45 @@ function ReviewForm({ onSubmit }) {
       },
       body: JSON.stringify({ productTitle, reviewText, rating }),
     })
-  }
-}
 
-return (
-  <form onSubmit={handleSubmit} className="review-form">
-    <h3>Write a Review</h3>
-    <input
-      type="text"
-      placeholder="Product Title"
-      value={productTitle}
-      onChange={(e) => setProductTitle(e.target.value)}
-      required
-    />
-    <textarea
-      placeholder="Review Text"
-      value={reviewText}
-      onChange={(e) => setReviewText(e.target.value)}
-    />
-    <select
-      value={rating}
-      onChange={(e) => setRating(e.target.value)}
-    >
-      <option value="1">1</option>
-      <option value="2">2</option>
-      <option value="3">3</option>
-      <option value="4">4</option>
-      <option value="5">5</option>
-    </select>
-    <button type="submit">Post Review</button>
-  </form>
-)
+    if (response.ok) {
+      const savedReview = await response.json()
+      onSubmit(savedReview)
+      setProductTitle('')
+      setReviewText('')
+      setRating('3')
+    }
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="review-form">
+      <h3>Write a Review</h3>
+      <input
+        type="text"
+        placeholder="Product Title"
+        value={productTitle}
+        onChange={(e) => setProductTitle(e.target.value)}
+        required
+      />
+      <textarea
+        placeholder="Review Text"
+        value={reviewText}
+        onChange={(e) => setReviewText(e.target.value)}
+      />
+      <select
+        value={rating}
+        onChange={(e) => setRating(e.target.value)}
+      >
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+      <button type="submit">Post Review</button>
+    </form>
+  )
+}
 
 
 export default ReviewForm
