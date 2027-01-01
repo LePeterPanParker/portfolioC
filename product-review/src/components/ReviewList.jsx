@@ -1,0 +1,42 @@
+import { useState, useEffect } from 'react'
+import ReviewForm from './ReviewForm'
+
+const API_URL = 'http://localhost:3001'
+
+function ReviewList() {
+  const [reviews, setReviews] = useState([])
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      try {
+        const response = await fetch(`${API_URL}/api/reviews`)
+        const data = await response.json()
+        setReviews(data)
+      } catch (error) {
+        console.error('Failed to load reviews', error)
+      }
+    }
+    fetchReviews()
+  }, [])
+
+  const handleNewReview = (review) => {
+    setReviews([review, ...reviews])
+  }
+
+  return (
+    <div className="review-section">
+      <ReviewForm onSubmit={handleNewReview} />
+      <div className="review-list">
+        {reviews.map((review) => (
+          <div className="review-card" key={review.id}>
+            <strong>{review.productTitle}</strong>
+            <p>{review.reviewText}</p>
+            <small>Rating: {review.rating}</small>
+          </div>
+        ))}
+      </div>
+    </div>
+      )
+    }
+
+      export default ReviewList
