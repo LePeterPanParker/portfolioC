@@ -30,6 +30,33 @@ export default function Q5() {
         <h3>Your Answer</h3>
         <p>I would replace div with View and "<p></p>" with text instead. plus I also replace className with stylesheet.create() and use the style group.
         </p>
+
+        <pre><code>{`import { View, Text, StyleSheet } from 'react-native'
+
+export default function ReviewCard({ title, body, rating }) {
+  return (
+    <View style={styles.card}>
+      <Text style={styles.cardTitle}>{title}</Text>
+      <Text>{body}</Text>
+      <Text style={styles.rating}>Rating: {rating}/5</Text>
+    </View>
+  )
+}
+
+const styles = StyleSheet.create({
+  card: {
+    padding: 16,
+    margin: 8,
+    backgroundColor: '#888',
+  },
+  cardTitle: {
+    fontWeight: 'bold',
+    fontSize: 16,
+  },
+  rating: {
+    color: 'gray',
+    fontSize: 13},
+})`}</code></pre>
       </div>
     </div>
   )

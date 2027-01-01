@@ -30,11 +30,41 @@ export default function Q4() {
           Native equivalents.
         </p>
       </div>
-
       <div className="answer">
         <h3>Your Answer</h3>
         <p className="todo">I would use flatlist instead of map to display reviews. data holds the reviews. KeyExtractor gives each review a unique key and renderItem displays reviews using View and Text.
         </p>
+        <pre><code>{`import { FlatList, View, Text } from 'react-native'
+
+export default function ReviewList({ reviews }) {
+  return (
+    <FlatList
+      data={reviews}
+      keyExtractor={(r) => r.id.toString()}
+      renderItem={({ item: r }) => (
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>{r.title}</Text>
+          <Text>{r.body}</Text>
+          <Text>Rating: {r.rating}/5</Text>
+        </View>
+      )}
+        const styles = StyleSheet.create({
+          card: {
+            padding: 16,
+            margin: 8,
+            backgroundColor: '#888',
+          },
+          cardTitle: {
+            fontWeight: 'bold',
+            fontSize: 16,
+          },
+        rating: {
+          color: 'gray',
+          fontSize: 13},
+      })  
+    />
+  )
+}`}</code></pre>
       </div>
     </div>
   )
