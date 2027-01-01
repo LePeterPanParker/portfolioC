@@ -10,7 +10,7 @@ function RegisterForm({ onRegister, onSwitch }) {
 
     const handleSubmit = async (e) => {
         e.preventDefault()
-        if (!agree) {
+        if (!agreed) {
             setError('You must agree to the terms and conditions')
             return
         }
@@ -36,14 +36,19 @@ function RegisterForm({ onRegister, onSwitch }) {
                 <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <label className="checkbox-row">
-                    <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+                    <input type="checkbox" checked={agreed} 
+                    onChange={(e) => setAgreed(e.target.checked)} />
                     I agree to the Terms and Conditions
                 </label>
+
                 {error && <p className="error">{error}</p>}
+                
                 <button type="submit">Register</button>
             </form>
+
             <p className="switch-link">
-                Already have an account? <button type="button" onClick={onSwitch}>
+                Already have an account? {''}
+                <button type="button" onClick={onSwitch}>
                     Back to Login
                 </button>
             </p>
