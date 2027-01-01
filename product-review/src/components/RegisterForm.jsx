@@ -25,7 +25,7 @@ function RegisterForm({ onRegister }) {
             return
         }
         sessionStorage.setItem('authToken', data.token)
-        onLogin(data.user)
+        onRegister(data.user)
     }
 
     return (
