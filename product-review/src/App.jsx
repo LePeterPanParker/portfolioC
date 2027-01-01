@@ -13,6 +13,7 @@ function App() {
   }
 
   const handleLogout = () => {
+    sessionStorage.removeItem('authToken')
     setUser(null)
     setAuthView('login')
   }
