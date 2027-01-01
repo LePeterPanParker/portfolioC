@@ -52,7 +52,9 @@ function LoginForm({ onLogin, onSwitch }) {
         <button type="submit">Login</button>
       </form>
       <p>
-        Haven't registered yet? <button type="button" onClick={onSwitch}>Register</button>
+        Haven't registered yet? <button type="button" onClick={onSwitch}>
+          Register
+          </button>
       </p>
     </div>
   )
